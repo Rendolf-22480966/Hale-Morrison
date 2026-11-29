@@ -1,0 +1,20 @@
+# Render blueprint: deploys the Hale Morrison website as a free Node web service.
+services:
+  - type: web
+    name: hale-morrison
+    runtime: node
+    plan: free
+    buildCommand: "echo no build step"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ENQUIRY_TO
+        value: halemorrison2@gmail.com
+      - key: GUARDIAN_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

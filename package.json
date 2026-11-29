@@ -1,0 +1,13 @@
+{
+  "name": "hale-morrison",
+  "version": "1.0.0",
+  "description": "Hale Morrison Rechtsanwälte – website and news API (portfolio project)",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18.11" },
+  "license": "UNLICENSED",
+  "private": true
+}

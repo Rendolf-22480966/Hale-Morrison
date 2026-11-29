@@ -1,0 +1,14 @@
+# Secrets – never upload these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Private data collected by the website
+data/subscribers.json
+data/enquiries.json
+data/*.tmp
+# Uploaded images (kept on the server only)
+uploads/*
+!uploads/.gitkeep
+node_modules/

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Journal admin · Hale Morrison</title>
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, efficient back office for the firm's journal.
+   IDEA: an editor's desk: one ledger of articles, one clean writing sheet.
+   PICTURE: the editor itself, list beside form.
+   COLOUR and TYPE: firm deep green, ivory paper, oxblood actions, gold status; Cormorant + Inter.
+   LAYOUT: sticky top bar, tabs, list table, two-column editor with live preview. */
+:root{--deep:#10201a;--bg:#f7f3ea;--paper:#fffdf8;--ink:#14201b;--mute:#5b645f;--ox:#7a1f2b;--gold:#b89a5e;--rule:#d9d1bf;--ok:#10201a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0 0 .4em;line-height:1.1}h1{font-size:30px}h2{font-size:28px}
+button,input,select,textarea{font:inherit}a{color:var(--ox)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#f1ebdc;display:flex;align-items:center;gap:16px;padding:12px max(3vw,16px)}
+.top img{width:34px}.top b{font:600 22px "Cormorant Garamond",serif}.top small{color:var(--gold);display:block;font-size:12px}.top .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--ox);border-color:var(--ox);color:#fff}.btn.ghost{background:transparent;color:#f1ebdc;border-color:#ffffff40}.btn.danger{color:var(--ox);border-color:#7a1f2b55}.btn:disabled{opacity:.5;cursor:default}
+main{max-width:1280px;margin:0 auto;padding:28px max(3vw,16px) 60px}
+.card{background:var(--paper);border:1px solid var(--rule);padding:24px}
+.login{max-width:420px;margin:12vh auto}.login img{width:56px;display:block;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--rule);background:#fff;color:var(--ink);font-size:16px}textarea{min-height:120px;resize:vertical}
+.err{color:var(--ox);font-size:14px;min-height:1.2em;margin-top:8px}.note{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}.tabs button{min-height:40px;padding:0 16px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-weight:500}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}.bar input,.bar select{width:auto;min-width:200px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--rule);padding:12px 16px;min-width:130px}.stat b{display:block;font:600 28px "Cormorant Garamond",serif}.stat span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--rule)}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}th{font-size:12px;color:var(--mute);font-weight:600;background:#faf6ee}
+td.t b{display:block}td.t small{color:var(--mute)}.thumb{width:64px;height:44px;object-fit:cover;display:block;background:#ece6d8}
+.pill{display:inline-block;padding:3px 10px;font-size:12px;font-weight:600;border-radius:999px;white-space:nowrap}.pill.published{background:#e3e8e2;color:var(--ok)}.pill.scheduled{background:#f6eedb;color:#8a6a24}.pill.draft{background:#ece9e2;color:var(--mute)}
+.row-actions{display:flex;gap:6px;justify-content:flex-end}.row-actions .btn{min-height:36px;padding:0 12px;font-size:14px}
+.editor{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}@media(max-width:980px){.editor{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.drop{border:1.5px dashed var(--rule);background:#fff;padding:14px;display:flex;gap:14px;align-items:center}.drop img{width:120px;height:80px;object-fit:cover;background:#f0ece3}.drop.over{border-color:var(--ox)}
+.radio{display:flex;gap:8px;flex-wrap:wrap}.radio label{margin:0;display:flex;align-items:center;gap:8px;border:1px solid var(--rule);background:#fff;padding:8px 14px;min-height:44px;font-weight:500;cursor:pointer}.radio input{width:auto;min-height:0}
+.radio label:has(input:checked){border-color:var(--ox);box-shadow:inset 0 0 0 1px var(--ox)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}.check input{width:20px;min-height:20px}
+.actions{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:20px}
+.prev{position:sticky;top:80px;align-self:start;background:#0d1a15;color:#ece6d8;padding:0;max-height:calc(100vh - 100px);overflow:auto}.prev .pimg{aspect-ratio:16/9;background:#1a3329}.prev .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.prev .pin{padding:20px 22px}.prev small{color:var(--gold);font-weight:600;font-size:12px}.prev h3{color:#f3ede0;font-size:26px;margin:6px 0}.prev p{color:#bfbcb0;font-size:14px}.prev .pbody{background:var(--bg);color:#2c3530;padding:20px 22px}.prev .pbody h2{font-size:22px;margin:18px 0 6px}.prev .pbody p{color:#2c3530}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;z-index:9;box-shadow:0 8px 30px #0004}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--rule);padding:24px;max-width:420px}dialog::backdrop{background:#0006}
+@media(max-width:760px){.hide-s{display:none}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgP" class="note"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button class="btn" id="dlgNo">Cancel</button><button class="btn pri" id="dlgYes">Delete</button></div></dialog>
+<script>
+{
+const AUTHORS=[["Alexander Hale", "Managing Partner", "Frankfurt"], ["Arjun Singh", "Partner", "Frankfurt"], ["Charlotte Morrison", "Senior Partner", "Frankfurt"], ["Charlotte Weber", "Partner", "Frankfurt"], ["Daniel Fischer", "Partner", "Frankfurt"], ["Daniel Okafor", "Partner", "Berlin"], ["Elias Fischer", "Counsel", "Munich"], ["Devlyn Ann Roch", "Partner", "Munich"], ["Elsie Beckley", "Partner", "Munich"], ["Friederike Lang", "Partner", "Munich"], ["Helena Morrison", "Partner", "Frankfurt"], ["Isabelle Laurent", "Partner", "Berlin"], ["Johannes Pfeiffer", "Partner", "Frankfurt"], ["Katharina Hale", "Senior Partner", "Frankfurt"], ["Kayla Swartz", "Junior Associate", "Munich"], ["Kwame Mensah", "Partner", "Berlin"], ["Leonie Hartmann", "Partner", "Berlin"], ["Lukas Chen", "Associate", "Frankfurt"], ["Margarete Osei", "Pro Bono Partner", "Berlin"], ["Dr. Matthias Weber", "Partner", "Frankfurt"], ["Maximilian Stein", "Partner", "Munich"], ["Michael Nguyen", "Partner", "Frankfurt"], ["Natascha Bauer", "Partner", "Frankfurt"], ["Olivia Hartmann", "Partner", "Munich"], ["Priya Natarajan", "Senior Associate", "Berlin"], ["Rafael Moreno", "Senior Associate", "Berlin"], ["Rupert Achenbach", "Partner", "Frankfurt"], ["Sophie Lindqvist", "Associate", "Berlin"]];
+const CATS=["Corporate & Commercial","Litigation & Dispute Resolution","Banking & Finance","Private Wealth & Estate Planning","Real Estate & Property","Regulatory & Compliance"];
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const toLocalInput=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+let state={tab:"articles",items:[],subs:[],enq:[],mail:false,q:"",filter:"all",edit:null,dirty:false};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+async function api(path,opt={}){
+  const r=await fetch(path,{credentials:"same-origin",...opt,headers:{"X-Requested-With":"hm-admin",...(opt.json?{"Content-Type":"application/json"}:{}),...(opt.headers||{})},body:opt.json?JSON.stringify(opt.json):opt.body});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&!path.endsWith("/login")){renderLogin();throw new Error("Please sign in.")}
+  if(!r.ok)throw new Error(d.error||"Something went wrong.");return d}
+function renderLogin(msg=""){
+  app.innerHTML=`<div class="login card"><img src="img/logo.png" alt=""><h1>Journal admin</h1><p class="note">Hale Morrison · Rechtsanwälte. Sign in to write and publish insights.</p>
+  <form id="lf"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required autofocus><div class="err" id="le">${esc(msg)}</div><button class="btn pri" style="width:100%;margin-top:8px">Sign in</button></form>
+  <p class="note" style="margin-top:16px"><a href="/">← Back to the website</a></p></div>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";try{await api("/api/admin/login",{method:"POST",json:{password:$("#pw").value}});load()}catch(err){$("#le").textContent=err.message}}}
+function shell(inner){
+  app.innerHTML=`<div class="top"><img src="img/logo.png" alt=""><div><b>Hale Morrison</b><small>Journal admin</small></div><div class="sp"><a class="btn ghost" href="/#insights" target="_blank" rel="noopener">View journal ↗</a><button class="btn ghost" id="out">Sign out</button></div></div><main>${inner}</main>`;
+  $("#out").onclick=async()=>{await api("/api/admin/logout",{method:"POST"}).catch(()=>{});renderLogin("Signed out.")}}
+async function load(){
+  try{const [a,s,q]=await Promise.all([api("/api/admin/articles"),api("/api/admin/subscribers"),api("/api/admin/enquiries")]);state.items=a.items;state.subs=s.items;state.enq=q.items;state.mail=q.mail;renderList()}
+  catch(e){if(/admin is switched off/i.test(e.message))app.innerHTML=`<div class="login card"><h1>Admin is off</h1><p>${esc(e.message)}</p></div>`;else if(!/sign in/i.test(e.message))renderLogin(e.message)}}
+function renderList(){
+  const it=state.items,c=k=>it.filter(a=>a.status===k).length;
+  const q=state.q.toLowerCase(),rows=it.filter(a=>(state.filter==="all"||a.status===state.filter)&&(!q||(a.title+a.author+a.category).toLowerCase().includes(q)));
+  shell(`<div class="tabs" role="tablist"><button class="${state.tab==="articles"?"on":""}" data-tab="articles">Articles</button><button class="${state.tab==="enq"?"on":""}" data-tab="enq">Consultation enquiries (${state.enq.filter(x=>x.status==="new").length} new)</button><button class="${state.tab==="subs"?"on":""}" data-tab="subs">Newsletter subscribers (${state.subs.length})</button></div>
+  ${state.tab==="enq"?enqView():state.tab==="subs"?subsView():`
+  <div class="stats"><div class="stat"><b>${c("published")}</b><span>Published</span></div><div class="stat"><b>${c("scheduled")}</b><span>Scheduled</span></div><div class="stat"><b>${c("draft")}</b><span>Drafts</span></div></div>
+  <div class="bar"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="q" type="search" placeholder="Search articles…" value="${esc(state.q)}"><select id="f"><option value="all">All statuses</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="draft">Drafts</option></select></div><button class="btn pri" id="new">+ New article</button></div>
+  ${rows.length?`<table><thead><tr><th class="hide-s"></th><th>Title</th><th class="hide-s">Author</th><th>Status</th><th class="hide-s">Date</th><th></th></tr></thead><tbody>${rows.map(a=>`<tr>
+  <td class="hide-s">${a.cover?`<img class="thumb" src="${esc(a.cover)}" alt="">`:`<span class="thumb"></span>`}</td>
+  <td class="t"><b>${esc(a.title)}${a.featured?" ★":""}</b><small>${esc(a.category)} · ${a.readMins} min</small></td>
+  <td class="hide-s">${esc(a.author)}</td><td><span class="pill ${a.status}">${a.status[0].toUpperCase()+a.status.slice(1)}</span></td>
+  <td class="hide-s">${fmt(a.publishAt)}</td>
+  <td><div class="row-actions">${a.live?`<a class="btn" href="/#article-${esc(a.slug)}" target="_blank" rel="noopener">View</a>`:""}<button class="btn" data-edit="${esc(a.id)}">Edit</button><button class="btn danger" data-del="${esc(a.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table>`:`<div class="card empty">No articles match. <button class="btn pri" id="new2">Write the first one</button></div>`}`}`);
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderList()});
+  if(state.tab==="enq"){$("#tmail").onclick=async()=>{const b=$("#tmail"),m=$("#tmsg");b.disabled=true;m.style.color="";m.textContent="Sending test email…";
+   try{const d=await api("/api/admin/test-email",{method:"POST"});m.style.color="var(--ok)";m.textContent=`✓ Test email sent to ${d.to}. Check the inbox (and Spam).`}catch(e){m.style.color="var(--ox)";m.textContent="✗ "+e.message}finally{b.disabled=false}};document.querySelectorAll("[data-st]").forEach(b=>b.onclick=async()=>{try{await api("/api/admin/enquiries/"+b.dataset.id,{method:"PATCH",json:{status:b.dataset.st}});load()}catch(e){toast(e.message)}});
+   document.querySelectorAll("[data-edel]").forEach(b=>b.onclick=()=>{const d=$("#dlg");$("#dlgT").textContent="Delete this enquiry?";$("#dlgP").textContent="The enquiry will be removed from this list. The email in Gmail is not affected.";$("#dlgNo").onclick=()=>d.close();$("#dlgYes").onclick=async()=>{d.close();try{await api("/api/admin/enquiries/"+b.dataset.edel,{method:"DELETE"});toast("Enquiry deleted");load()}catch(e){toast(e.message)}};d.showModal()});return}
+  if(state.tab==="subs"){$("#cp")&&($("#cp").onclick=async()=>{try{await navigator.clipboard.writeText("email,subscribed\n"+state.subs.map(s=>`${s.email},${s.at}`).join("\n"));toast("Copied as CSV")}catch{toast("Copy failed")}});return}
+  $("#f").value=state.filter;$("#f").onchange=e=>{state.filter=e.target.value;renderList()};
+  $("#q").oninput=e=>{state.q=e.target.value;const pos=e.target.selectionStart;renderList();$("#q").focus();$("#q").setSelectionRange(pos,pos)};
+  ($("#new")||{}).onclick=()=>edit(null);($("#new2")||{}).onclick=()=>edit(null);
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(b.dataset.del))}
+function enqView(){const n=state.enq.filter(x=>x.status==="new").length;
+  const head=`<div class="stats"><div class="stat"><b>${n}</b><span>New</span></div><div class="stat"><b>${state.enq.length-n}</b><span>Handled</span></div><div class="stat"><b>${state.mail?"On":"Off"}</b><span>Email delivery</span></div></div>${state.mail?"":`<p class="note">Email delivery is off: add RESEND_API_KEY to the server settings. Enquiries are still saved here.</p>`}<div class="bar"><p class="note" id="tmsg" role="status">Check that email delivery works by sending a test message to the firm's inbox.</p><button class="btn" id="tmail">Send test email</button></div>`;
+  return head+(state.enq.length?state.enq.map(x=>`<div class="card" style="margin-bottom:12px;${x.status==="new"?"border-left:3px solid var(--ox)":""}">
+   <div class="bar" style="margin:0 0 8px"><div><h3 style="margin:0">${esc(x.name)} <span class="pill ${x.status==="new"?"scheduled":"published"}">${x.status==="new"?"New":"Handled"}</span></h3><span class="note">${esc(x.areaName)} · ${fmt(x.at)} · ${x.emailed?"Emailed ✓":"Not emailed"}</span>${!x.emailed&&x.emailError?`<p class="note" style="color:var(--ox);margin:4px 0 0">${esc(x.emailError)}</p>`:""}</div>
+   <div class="row-actions"><a class="btn" href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Your enquiry to Hale Morrison – "+x.areaName)}">Reply</a>${x.status==="new"?`<button class="btn" data-st="handled" data-id="${esc(x.id)}">Mark handled</button>`:`<button class="btn" data-st="new" data-id="${esc(x.id)}">Mark new</button>`}<button class="btn danger" data-edel="${esc(x.id)}">Delete</button></div></div>
+   <p class="note" style="margin:0 0 8px"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · ${esc(x.phone)}${x.company?" · "+esc(x.company):""} · prefers ${esc(x.method)}</p>
+   <p style="margin:0;white-space:pre-wrap">${esc(x.message)}</p></div>`).join(""):`<div class="card empty">No enquiries yet. Consultation requests from the website will appear here.</div>`)}
+function subsView(){return state.subs.length?`<div class="bar"><p class="note">${state.subs.length} subscriber${state.subs.length===1?"":"s"} to the Hale Morrison Briefing.</p><button class="btn" id="cp">Copy as CSV</button></div><table><thead><tr><th>Email</th><th>Subscribed</th></tr></thead><tbody>${state.subs.slice().reverse().map(s=>`<tr><td>${esc(s.email)}</td><td>${fmt(s.at)}</td></tr>`).join("")}</tbody></table>`:`<div class="card empty">No subscribers yet. Sign-ups from the journal page will appear here.</div>`}
+function del(id){const a=state.items.find(x=>x.id===id);const d=$("#dlg");$("#dlgT").textContent="Delete this article?";$("#dlgP").textContent=`“${a.title}” will be removed from the website permanently. This cannot be undone.`;
+  $("#dlgNo").onclick=()=>d.close();$("#dlgYes").onclick=async()=>{d.close();try{await api("/api/admin/articles/"+id,{method:"DELETE"});toast("Article deleted");load()}catch(e){toast(e.message)}};d.showModal()}
+async function edit(id){
+  let a={title:"",category:"",author:"",excerpt:"",body:"",cover:"",coverAlt:"",readMins:"",featured:false,status:"draft",publishAt:new Date().toISOString()};
+  if(id){try{a=await api("/api/admin/articles/"+id)}catch(e){return toast(e.message)}}
+  state.edit=id;state.dirty=false;
+  shell(`<p><button class="btn" id="back">← All articles</button></p><h1>${id?"Edit article":"New article"}</h1>
+  <div class="editor"><form id="ef" novalidate>
+   <label for="t">Title *</label><input id="t" maxlength="200" value="${esc(a.title)}" placeholder="e.g. What the new rules mean for family businesses">
+   <div class="two"><div><label for="c">Category *</label><select id="c"><option value="">Choose a category</option>${CATS.map(c=>`<option${c===a.category?" selected":""}>${esc(c)}</option>`).join("")}</select></div>
+   <div><label for="au">Author *</label><select id="au"><option value="">Choose an author</option>${AUTHORS.map(([n,t,o])=>`<option value="${esc(n)}"${n===a.author?" selected":""}>${esc(n)} · ${esc(t)}, ${esc(o)}</option>`).join("")}</select></div></div>
+   <label for="ex">Summary <span class="note">(shown on cards, 1–2 sentences)</span></label><textarea id="ex" maxlength="600" style="min-height:80px">${esc(a.excerpt)}</textarea>
+   <label>Cover image</label><div class="drop" id="drop"><img id="cimg" src="${esc(a.cover||"")}" alt="" ${a.cover?"":"style=visibility:hidden"}><div><input id="file" type="file" accept="image/jpeg,image/png,image/webp" style="min-height:0;border:0;padding:0"><p class="note" id="fnote">JPG, PNG or WebP, up to 5 MB. Or drag an image here.</p></div></div>
+   <label for="alt">Image description <span class="note">(for screen readers)</span></label><input id="alt" maxlength="200" value="${esc(a.coverAlt)}">
+   <label for="b">Article text</label><textarea id="b" style="min-height:320px" placeholder="Write paragraphs separated by a blank line.&#10;&#10;## Start a line with two hashes for a sub-heading">${esc(a.body)}</textarea>
+   <p class="note" id="wc"></p>
+   <div class="two"><div><label for="rm">Reading time (minutes)</label><input id="rm" type="number" min="1" max="60" value="${esc(a.readMins)}" placeholder="Auto"></div>
+   <div><label>&nbsp;</label><label class="check"><input id="feat" type="checkbox" ${a.featured?"checked":""}> Feature on the journal page</label></div></div>
+   <label>Publishing</label><div class="radio" id="st">${[["draft","Save as draft"],["scheduled","Schedule"],["published","Publish now"]].map(([v,l])=>`<label><input type="radio" name="st" value="${v}" ${a.status===v?"checked":""}> ${l}</label>`).join("")}</div>
+   <div id="schedBox"><label for="pa">Publish on</label><input id="pa" type="datetime-local" value="${toLocalInput(a.publishAt)}"></div>
+   <div class="err" id="ee" role="alert"></div>
+   <div class="actions"><button class="btn pri" id="save">Save</button><button type="button" class="btn" id="cancel">Cancel</button><span class="note" style="align-self:center">Legal content should be reviewed by a qualified lawyer before publication.</span></div>
+  </form><aside class="prev" aria-label="Preview"><div class="pimg"><img id="pv-img" alt=""></div><div class="pin"><small id="pv-meta"></small><h3 id="pv-t"></h3><p id="pv-ex"></p><p id="pv-by" style="color:var(--gold)"></p></div><div class="pbody" id="pv-b"></div></aside></div>`);
+  const f=$("#ef");
+  const words=()=>$("#b").value.trim().split(/\s+/).filter(Boolean).length;
+  const prose=t=>esc(t).split(/\n{2,}/).filter(Boolean).map(x=>x.startsWith("## ")?`<h2>${x.slice(3)}</h2>`:`<p>${x.replace(/\n/g,"<br>")}</p>`).join("");
+  const sync=()=>{const st=f.querySelector("[name=st]:checked")?.value;$("#schedBox").hidden=st!=="scheduled";$("#save").textContent=st==="published"?"Publish":st==="scheduled"?"Schedule":"Save draft";
+    const w=words(),auto=Math.max(1,Math.ceil(w/200));$("#wc").textContent=`${w} words · about ${auto} min read`;$("#rm").placeholder=`Auto (${auto})`;
+    $("#pv-img").src=$("#cimg").getAttribute("src")||"";$("#pv-img").style.visibility=$("#cimg").getAttribute("src")?"visible":"hidden";
+    $("#pv-meta").textContent=`${$("#c").value||"Category"} · ${$("#rm").value||auto} min read`;$("#pv-t").textContent=$("#t").value||"Your headline";$("#pv-ex").textContent=$("#ex").value;$("#pv-by").textContent=$("#au").value?`By ${$("#au").value}`:"";
+    $("#pv-b").innerHTML=prose($("#b").value)||'<p class="note">The article text preview appears here.</p>'};
+  f.addEventListener("input",()=>{state.dirty=true;$("#ee").textContent="";sync()});f.addEventListener("change",sync);sync();
+  async function upload(file){if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type))return $("#fnote").textContent="Please choose a JPG, PNG or WebP image.";if(file.size>5*1024*1024)return $("#fnote").textContent="The image must be 5 MB or smaller.";
+    $("#fnote").textContent="Uploading…";try{const d=await api("/api/admin/upload",{method:"POST",headers:{"Content-Type":file.type},body:file});$("#cimg").src=d.url;$("#cimg").style.visibility="visible";$("#fnote").textContent="Uploaded ✓";if(!$("#alt").value)$("#alt").value=$("#t").value;state.dirty=true;sync()}catch(e){$("#fnote").textContent=e.message}}
+  $("#file").onchange=e=>upload(e.target.files[0]);
+  const dz=$("#drop");dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");upload(e.dataTransfer.files[0])};
+  const leave=()=>{if(state.dirty&&!confirmLeave())return;load()};
+  function confirmLeave(){return window.confirm?confirm("Discard unsaved changes?"):true}
+  $("#back").onclick=leave;$("#cancel").onclick=leave;
+  f.onsubmit=async e=>{e.preventDefault();$("#ee").textContent="";
+    const st=f.querySelector("[name=st]:checked")?.value||"draft";
+    const body={title:$("#t").value,category:$("#c").value,author:$("#au").value,excerpt:$("#ex").value,body:$("#b").value,cover:$("#cimg").getAttribute("src")||"",coverAlt:$("#alt").value,readMins:$("#rm").value,featured:$("#feat").checked,status:st,
+      publishAt:st==="scheduled"?new Date($("#pa").value).toISOString():st==="published"&&a.status==="published"?a.publishAt:new Date().toISOString()};
+    if(st==="scheduled"&&!$("#pa").value)return $("#ee").textContent="Choose a date and time for the scheduled publication.";
+    $("#save").disabled=true;
+    try{await api(id?"/api/admin/articles/"+id:"/api/admin/articles",{method:id?"PUT":"POST",json:body});state.dirty=false;toast(st==="published"?"Published to the website":st==="scheduled"?"Scheduled":"Draft saved");load()}
+    catch(err){$("#ee").textContent=err.message}finally{$("#save").disabled=false}}}
+addEventListener("beforeunload",e=>{if(state.dirty){e.preventDefault();e.returnValue=""}});
+load();
+}
+</script>
+</body>
+</html>
