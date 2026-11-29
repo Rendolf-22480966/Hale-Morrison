@@ -156,7 +156,7 @@ function why(err) {
   return map[code] ? `${map[code]} [${code}]` : `${err && err.message}${c ? ` – ${c.message || code}` : ""}`;
 }
 const redact = (t) => String(t).replace(/re_[A-Za-z0-9_]{6,}/g, "re_***");
-const TYPES = { ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript", ".json": "application/json; charset=utf-8" };
 function sendJSON(res, status, body, headers = {}) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers });
   res.end(JSON.stringify(body));
@@ -183,8 +183,8 @@ function serveStatic(res, pathname) {
   let rel;
   try { rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname).replace(/^\/+/, ""); } catch { rel = ""; }
   const ext = path.extname(rel).toLowerCase();
-  const allowed = rel && !rel.includes("\0") && !rel.split(/[\\/]/).some((seg) => seg.startsWith(".")) && TYPES[ext] && ext !== ".js" &&
-    (["index.html", "office.jpg", "wall.jpg"].includes(rel) || ((rel.startsWith("img/") || rel.startsWith("uploads/")) && ext !== ".html" && !(rel.startsWith("uploads/") && ext === ".svg")));
+  const allowed = rel && !rel.includes("\0") && !rel.split(/[\\/]/).some((seg) => seg.startsWith(".")) && TYPES[ext] && ext !== ".js" && (ext !== ".json" || rel.startsWith("i18n/")) &&
+    (["index.html", "office.jpg", "wall.jpg"].includes(rel) || (/^i18n\/(de|fr)\.json$/.test(rel)) || ((rel.startsWith("img/") || rel.startsWith("uploads/")) && ext !== ".html" && !(rel.startsWith("uploads/") && ext === ".svg")));
   const file = path.normalize(path.join(ROOT, rel));
   if (!allowed || !file.startsWith(ROOT + path.sep)) { res.writeHead(404, { "Content-Type": "text/plain" }); return res.end("Not found"); }
   serveFile(res, file, rel === "index.html" ? "no-cache" : "max-age=3600");

@@ -44,7 +44,7 @@ nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;padding:12px 12px;text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
 nav a.on,nav a:hover{border-color:var(--ox)}
 .menu{display:none;min-height:44px;min-width:44px;background:none;border:1px solid var(--rule);color:inherit;font-size:20px}
-@media(max-width:980px){.menu{display:block}nav{position:fixed;inset:64px 0 auto;background:var(--bg);border-bottom:1px solid var(--rule);display:none}nav.open{display:block}nav ul{flex-direction:column;padding:12px 5vw 20px}.bar .btn{display:none}}
+@media(max-width:1100px){.menu{display:block}nav{position:fixed;inset:64px 0 auto;background:var(--bg);border-bottom:1px solid var(--rule);display:none}nav.open{display:block}nav ul{flex-direction:column;padding:12px 5vw 20px}.bar .btn{display:none}}
 /* hero */
 .stathold{background:#10201a;color:#f1ebdc}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff22;margin-top:56px}
@@ -1116,7 +1116,7 @@ const P=[
 ["Katharina Hale","Senior Partner","corporate","Frankfurt"],["Alexander Hale","Managing Partner","corporate","Frankfurt"],["Charlotte Morrison","Senior Partner","disputes","Frankfurt"],["Dr. Matthias Weber","Partner","banking","Frankfurt"],["Olivia Hartmann","Partner","private","Munich"],["Daniel Fischer","Partner","corporate","Frankfurt"],["Isabelle Laurent","Partner","property","Berlin"],["Daniel Okafor","Partner","disputes","Berlin"],["Friederike Lang","Partner","employment","Munich"],["Rupert Achenbach","Partner","property","Frankfurt"],
 ["Arjun Singh","Partner","banking","Frankfurt"],["Elias Fischer","Counsel","ip","Munich"],["Helena Morrison","Partner","private","Frankfurt"],["Elsie Beckley","Partner","family","Munich"],
 ["Rafael Moreno","Senior Associate","residential","Berlin"],["Priya Natarajan","Senior Associate","corporate","Berlin"],["Lukas Chen","Associate","disputes","Frankfurt"],["Sophie Lindqvist","Associate","employment","Berlin"],
-["Margarete Osei","Pro Bono Partner","probono","Berlin"],["Johannes Pfeiffer","Partner","stateag","Frankfurt"],["Michael Nguyen","Partner","securities","Frankfurt"],["Devlyn Ann Roch","Partner","inheritance","Munich"],["Kayla Swartz","Junior Associate","inheritance","Munich"],["Kwame Mensah","Partner","trade","Berlin"],["Charlotte Weber","Partner","capital","Frankfurt"],["Maximilian Stein","Partner","governance","Munich"],["Natascha Bauer","Partner","levfin","Frankfurt"],["Leonie Hartmann","Partner","immigration","Berlin"]];
+["Margaret Ostermann","Pro Bono Partner","probono","Berlin"],["Johannes Pfeiffer","Partner","stateag","Frankfurt"],["Michael Nguyen","Partner","securities","Frankfurt"],["Devlyn Ann Roch","Partner","inheritance","Munich"],["Kayla Swartz","Junior Associate","inheritance","Munich"],["Kurt Brenner","Partner","trade","Berlin"],["Charlotte Weber","Partner","capital","Frankfurt"],["Maximilian Stein","Partner","governance","Munich"],["Natascha Bauer","Partner","levfin","Frankfurt"],["Leonie Hartmann","Partner","immigration","Berlin"]];
 const SEED=(()=>{try{return JSON.parse(document.getElementById("seedArticles").textContent)}catch{return[]}})();
 let ARTS=SEED.filter(a=>a.status==="published"&&new Date(a.publishAt)<=new Date()).sort((a,b)=>new Date(b.publishAt)-new Date(a.publishAt));
 const I=[];
@@ -1135,11 +1135,11 @@ const ini=n=>n.replace(/^Dr\.\s+/,"").split(" ").map(w=>w[0]).join("");
 const fmt=d=>new Date(/^\d{4}-\d\d-\d\d$/.test(d)?d+"T12:00":d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 const $=id=>document.getElementById(id);
 const card=s=>`<a class="card" href="#svc-${s.id}"><h3>${esc(s.t)}</h3>${s.tg?`<small class="tg">${esc(s.tg)}</small>`:""}<p>${esc(s.d)}</p><span class="more">Learn more →</span></a>`;
-const IMG=["kayla-swartz","sophie-lindqvist","margarete-osei","leonie-hartmann","natascha-bauer","charlotte-weber","friederike-lang","elsie-beckley","helena-morrison","isabelle-laurent","olivia-hartmann","charlotte-morrison","rupert-achenbach","johannes-pfeiffer","dr-matthias-weber","alexander-hale","daniel-fischer","elias-fischer","devlyn-ann-roch","rafael-moreno","kwame-mensah","maximilian-stein","lukas-chen","michael-nguyen","daniel-okafor","priya-natarajan","arjun-singh","katharina-hale"];
+const IMG=["kayla-swartz","sophie-lindqvist","margaret-ostermann","leonie-hartmann","natascha-bauer","charlotte-weber","friederike-lang","elsie-beckley","helena-morrison","isabelle-laurent","olivia-hartmann","charlotte-morrison","rupert-achenbach","johannes-pfeiffer","dr-matthias-weber","alexander-hale","daniel-fischer","elias-fischer","devlyn-ann-roch","rafael-moreno","kurt-brenner","maximilian-stein","lukas-chen","michael-nguyen","daniel-okafor","priya-natarajan","arjun-singh","katharina-hale"];
 const tr=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
 const slug=n=>tr(n).replace(/[^a-z]+/g,"-");
 const NOEMAIL=new Set([]);
-const EMAILS={"Katharina Hale": "katharina.hale@gmail.com", "Alexander Hale": "alexhale1978@gmail.com", "Charlotte Morrison": "c.morrison.law@gmail.com", "Dr. Matthias Weber": "dr.matthiasweber@gmail.com", "Olivia Hartmann": "oliviahartmann82@gmail.com", "Daniel Fischer": "danielfischer.ma@gmail.com", "Isabelle Laurent": "isabelle.laurent91@gmail.com", "Daniel Okafor": "dokafor.legal@gmail.com", "Friederike Lang": "friederikelang@gmail.com", "Rupert Achenbach": "r.achenbach1969@gmail.com", "Arjun Singh": "arjunsingh.finance@gmail.com", "Elias Fischer": "elias.fischer.ip@gmail.com", "Helena Morrison": "helenamorrison57@gmail.com", "Elsie Beckley": "elsie.beckley@gmail.com", "Rafael Moreno": "rafamoreno.berlin@gmail.com", "Priya Natarajan": "priya.natarajan24@gmail.com", "Lukas Chen": "lukaschen.97@gmail.com", "Sophie Lindqvist": "sophielindqvist@gmail.com", "Margarete Osei": "margarete.osei61@gmail.com", "Johannes Pfeiffer": "jpfeiffer.recht@gmail.com", "Michael Nguyen": "michaelnguyen.lit@gmail.com", "Kwame Mensah": "kwamemensah.trade@gmail.com", "Charlotte Weber": "charlotteweber85@gmail.com", "Maximilian Stein": "max.stein.gov@gmail.com", "Natascha Bauer": "natascha.bauer79@gmail.com", "Leonie Hartmann": "leonie.hartmann.93@gmail.com", "Kayla Swartz": "k76898733@gmail.com", "Devlyn Ann Roch": "anndevlyn@gmail.com"};
+const EMAILS={"Katharina Hale": "katharina.hale@gmail.com", "Alexander Hale": "alexhale1978@gmail.com", "Charlotte Morrison": "c.morrison.law@gmail.com", "Dr. Matthias Weber": "dr.matthiasweber@gmail.com", "Olivia Hartmann": "oliviahartmann82@gmail.com", "Daniel Fischer": "danielfischer.ma@gmail.com", "Isabelle Laurent": "isabelle.laurent91@gmail.com", "Daniel Okafor": "dokafor.legal@gmail.com", "Friederike Lang": "friederikelang@gmail.com", "Rupert Achenbach": "r.achenbach1969@gmail.com", "Arjun Singh": "arjunsingh.finance@gmail.com", "Elias Fischer": "elias.fischer.ip@gmail.com", "Helena Morrison": "helenamorrison57@gmail.com", "Elsie Beckley": "elsie.beckley@gmail.com", "Rafael Moreno": "rafamoreno.berlin@gmail.com", "Priya Natarajan": "priya.natarajan24@gmail.com", "Lukas Chen": "lukaschen.97@gmail.com", "Sophie Lindqvist": "sophielindqvist@gmail.com", "Margaret Ostermann": "margaret.ostermann61@gmail.com", "Johannes Pfeiffer": "jpfeiffer.recht@gmail.com", "Michael Nguyen": "michaelnguyen.lit@gmail.com", "Kurt Brenner": "kurtbrenner.trade@gmail.com", "Charlotte Weber": "charlotteweber85@gmail.com", "Maximilian Stein": "max.stein.gov@gmail.com", "Natascha Bauer": "natascha.bauer79@gmail.com", "Leonie Hartmann": "leonie.hartmann.93@gmail.com", "Kayla Swartz": "k76898733@gmail.com", "Devlyn Ann Roch": "anndevlyn@gmail.com"};
 const email=n=>EMAILS[n]||tr(n).replace(/^dr\.?\s+/,"").replace(/[^a-z ]/g,"").split(" ").join(".")+"@halemorrison.de";
 const photo=p=>IMG.includes(slug(p[0]))?`<img src="img/people/${slug(p[0])}.jpg" alt="Portrait of ${esc(p[0])}" loading="lazy">`:ini(p[0]);
 const pcard=p=>`<div class="person"><a class="avatar" href="#lawyer-${slug(p[0])}" tabindex="-1" aria-hidden="true">${photo(p)}</a><div class="t"><small>${esc(p[1])}</small><h3 style="margin:4px 0 0;font-size:24px"><a href="#lawyer-${slug(p[0])}">${esc(p[0])}</a></h3><p>${esc(svc(p[2]).t)} · ${esc(p[3])}</p>${NOEMAIL.has(p[0])?"":`<a class="em" href="mailto:${email(p[0])}">${email(p[0])}</a>`}</div></div>`;
@@ -1222,7 +1222,7 @@ const route=()=>{let h=location.hash.slice(1)||"home",pg=h;
   $("sdBody").textContent=s.body||`Our ${s.t.toLowerCase()} team combines technical depth with practical, commercial judgement. Every matter is partner-led from first call to completion.`;$("sdTg").textContent=s.tg||"";$("sdTg").hidden=!s.tg;
   $("sdList").innerHTML=s.l.map(x=>`<li>${esc(x)}</li>`).join("");const ext=document.getElementById("ext-"+s.id);$("sdExtra").innerHTML="";if(ext)$("sdExtra").append(ext.content.cloneNode(true));$("sdExtra").dataset.on=ext?"1":"";
   const k=P.filter(p=>p[2]===s.id);$("sdPeople").innerHTML=k.map(pcard).join("")}else pg="home"}
-if(h.startsWith("lawyer-")){const p=P.find(x=>slug(x[0])===h.slice(7));if(p){pg="lawyer";const s=svc(p[2]),i=P.indexOf(p),o=O.find(x=>x[0]===p[3]),yr=p[1].includes("Partner")?2003+i%9:2014+i%8,lang={"Arjun Singh":"Hindi","Priya Natarajan":"Tamil","Rafael Moreno":"Spanish","Kwame Mensah":"Twi","Daniel Okafor":"Yoruba","Michael Nguyen":"Vietnamese","Lukas Chen":"Mandarin","Sophie Lindqvist":"Swedish"}[p[0]];
+if(h.startsWith("lawyer-")){const p=P.find(x=>slug(x[0])===h.slice(7));if(p){pg="lawyer";const s=svc(p[2]),i=P.indexOf(p),o=O.find(x=>x[0]===p[3]),yr=p[1].includes("Partner")?2003+i%9:2014+i%8,lang={"Arjun Singh":"Hindi","Priya Natarajan":"Tamil","Rafael Moreno":"Spanish","Kurt Brenner":"English","Daniel Okafor":"Yoruba","Michael Nguyen":"Vietnamese","Lukas Chen":"Mandarin","Sophie Lindqvist":"Swedish"}[p[0]];
   $("lwName").textContent=p[0];$("lwRole").textContent=`${p[1]} · ${s.t} · ${p[3]}`;
   $("lwPhoto").innerHTML=IMG.includes(slug(p[0]))?`<img src="img/people/${slug(p[0])}.jpg" alt="Portrait of ${esc(p[0])}">`:`<div class="avatar">${ini(p[0])}</div>`;
   $("lwBio").textContent=`${p[0]} advises clients on ${s.t.toLowerCase()} matters from our ${p[3]} office. Clients value a calm, direct style and advice that is always grounded in commercial reality. ${s.d}`;
@@ -1380,6 +1380,113 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
  const nav=document.getElementById("nav");if(nav&&nav.classList.contains("open")){nav.classList.remove("open");const m=document.getElementById("menu");m&&m.setAttribute("aria-expanded","false")}
  if(busy)return;if(h===cur){if(a.dataset.form)toForm(null,true);else window.scrollTo({top:0,behavior:"smooth"});return}
  go(h,a)},true);
+})();
+</script>
+<!-- LANGUAGE SWITCHER (EN / DE / FR) -->
+<style>
+.lsw{position:relative;margin-left:auto;margin-right:14px}
+.lsw>button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;background:transparent;border:1px solid #10201a33;color:inherit;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;transition:border-color .3s,background .3s}
+.lsw>button:hover,.lsw.open>button{border-color:#b89a5e;background:#b89a5e14}
+.lsw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lsw>button i{font-style:normal;font-size:10px;transition:transform .3s}.lsw.open>button i{transform:rotate(180deg)}
+.lsw ul{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;margin:0;padding:6px;list-style:none;background:#fffdf8;border:1px solid #d9d1bf;box-shadow:0 18px 40px -18px #10201a66;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s;z-index:60}
+.lsw.open ul{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .3s}
+.lsw li button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;background:none;border:0;color:#14201b;font:500 15px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.lsw li button small{color:#5b645f;font-size:11px;letter-spacing:.1em}
+.lsw li button:hover{background:#f7f3ea}.lsw li button[aria-current="true"]{color:#7a1f2b;font-weight:600}.lsw li button[aria-current="true"]::after{content:"✓";color:#b89a5e}
+.nlang{display:none}
+.lsw{margin-left:0;margin-right:0}.logo,.logo *{white-space:nowrap}nav a{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1280px){.bar{gap:12px}nav a{padding:12px 8px;font-size:14px}.logo b{font-size:23px}.logo small{font-size:11px}.bar .btn.solid{padding:0 14px;font-size:14px}.lsw>button{padding:0 9px}}
+.bar .btn.solid{white-space:nowrap}
+@media(max-width:1100px){.lsw.hd{display:none}
+ .nlang{display:flex;gap:8px;margin:0 5vw 20px;padding-top:16px;border-top:1px solid #d9d1bf}
+ .nlang button{flex:1;min-height:44px;background:transparent;border:1px solid #b89a5e66;color:inherit;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+ .nlang button[aria-current="true"]{background:#b89a5e;border-color:#b89a5e;color:#10201a}}
+html.hm-swap main,html.hm-swap header,html.hm-swap footer{transition:opacity .25s;opacity:.15}
+</style>
+<script>
+(()=>{
+const LANGS={en:{n:"English",c:"EN"},de:{n:"Deutsch",c:"DE"},fr:{n:"Français",c:"FR"}};
+let lang="en",D=null,LC=null;const cache={};
+const ORIG=new WeakMap(),LAST=new WeakMap(),AORIG=new WeakMap();
+const ATTRS=["placeholder","aria-label","alt","title"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const norm=s=>s.replace(/\s+/g," ").trim();
+function look(k){if(!D)return null;if(Object.prototype.hasOwnProperty.call(D.t,k))return D.t[k];const l=LC[k.toLowerCase()];return l===undefined?null:l}
+function rule(k){let m;
+ if(m=k.match(/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/))return D.date.replace("{d}",m[1]).replace("{m}",D.months[MON.indexOf(m[2])]).replace("{y}",m[3]);
+ if(m=k.match(/^(\d+) min read$/))return D.minread.replace("{n}",m[1]);
+ if(m=k.match(/^(\d+) (lawyers?|articles?|open positions?|results?)$/)){const w=m[2].replace(/s$/,""),f=D.count[w];if(f)return m[1]+" "+(+m[1]===1?f[0]:f[1])}
+ if(m=k.match(/^Showing (\d+) of (\d+) people$/))return D.showing.replace("{a}",m[1]).replace("{b}",m[2]);
+ if(m=k.match(/^Email (\S+)$/))return D.emailto.replace("{n}",m[1]);
+ if(m=k.match(/^(.+?) advises clients on (.+?) matters from our (\w+) office\. Clients value a calm, direct style and advice that is always grounded in commercial reality\. (.+)$/))
+  return D.bio.replace("{n}",m[1]).replace("{p}",tr(m[2])).replace("{o}",tr(m[3])).replace("{d}",tr(m[4]));
+ if(m=k.match(/^Portrait of (.+)$/))return D.portrait.replace("{n}",m[1]);
+ return null}
+function part(k,depth){k=k.trim();if(!k)return null;let r=look(k);if(r!=null)return r;r=rule(k);if(r!=null)return r;
+ if(depth>3)return null;
+ for(const sep of [" · "," / "," – ",", "]){if(k.includes(sep)){const ps=k.split(sep);let ok=0;const out=ps.map(p=>{const t=part(p,depth+1);if(t!=null){ok++;return t}return p.trim()});if(ok)return out.join(sep)}}
+ let m;if(m=k.match(/^(.*?\S)\s*([·:→↗›»]|\*)$/)){const t=part(m[1],depth+1);if(t!=null)return t+" "+m[2]}
+ return null}
+function tr(src){const k=norm(src);if(!k||!D)return src;const r=part(k,0);return r==null?src:r}
+function doText(n){
+ const cur=n.nodeValue;let en=ORIG.get(n);
+ if(en===undefined||cur!==LAST.get(n)){en=cur;ORIG.set(n,en)}
+ let out=en;if(lang!=="en"&&D&&en.trim()){const lead=en.match(/^\s*/)[0],trail=en.match(/\s*$/)[0],t=tr(en.trim());out=t===en.trim()?en:lead+t+trail}
+ LAST.set(n,out);if(out!==cur)n.nodeValue=out}
+function doAttrs(el){
+ let o=AORIG.get(el);if(!o){o={};AORIG.set(el,o)}
+ for(const a of ATTRS){const v=el.getAttribute(a);if(v==null)continue;
+  if(o[a]===undefined||(o["_"+a]!==v)){o[a]=v}
+  const out=lang==="en"||!D?o[a]:tr(o[a]);o["_"+a]=out;if(out!==v)el.setAttribute(a,out)}}
+const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|svg|path)$/;
+function walk(root){
+ if(root.nodeType===3){if(root.parentElement&&!SKIP.test(root.parentElement.tagName)&&!root.parentElement.closest("[data-notr]"))doText(root);return}
+ if(root.nodeType!==1||SKIP.test(root.tagName)||root.closest&&root.closest("[data-notr]"))return;
+ if(root.hasAttribute&&ATTRS.some(a=>root.hasAttribute(a)))doAttrs(root);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1?(SKIP.test(x.tagName)||x.hasAttribute("data-notr")?2:3):(x.nodeValue.trim()?1:3)});
+ let x;while(x=w.nextNode()){if(x.nodeType===3)doText(x)}
+ if(root.querySelectorAll)root.querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(e=>{if(!e.closest("[data-notr]"))doAttrs(e)})}
+function attrsAll(root){(root.querySelectorAll?root:document).querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(e=>{if(!e.closest("[data-notr]"))doAttrs(e)})}
+let busy=false;
+const mo=new MutationObserver(ms=>{if(busy)return;busy=true;try{for(const m of ms){
+ if(m.type==="characterData")walk(m.target);
+ else if(m.type==="attributes"){if(ATTRS.includes(m.attributeName))doAttrs(m.target)}
+ else m.addedNodes.forEach(walk)}}finally{busy=false}});
+async function load(l){if(l==="en")return null;if(cache[l])return cache[l];
+ const r=await fetch("i18n/"+l+".json",{cache:"force-cache"});if(!r.ok)throw new Error("Language file missing");const d=await r.json();
+ d.lc={};for(const k in d.t)d.lc[k.toLowerCase()]=d.t[k];return cache[l]=d}
+const TITLE=document.title;
+async function setLang(l,anim){
+ if(!LANGS[l])l="en";
+ try{const d=await load(l);
+  const apply=()=>{lang=l;D=d;LC=d?d.lc:null;busy=true;try{walk(document.body);attrsAll(document)}finally{busy=false}
+   document.documentElement.lang=l;document.title=l==="en"?TITLE:(d.title||TITLE);
+   try{localStorage.setItem("hm_lang",l)}catch(e){}
+   document.querySelectorAll("[data-setlang]").forEach(b=>b.setAttribute("aria-current",b.dataset.setlang===l?"true":"false"));
+   document.querySelectorAll(".lsw .cur").forEach(c=>c.textContent=LANGS[l].c);
+   const sel=document.getElementById("lng");if(sel)sel.value=l};
+  if(anim&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hm-swap");await new Promise(r=>setTimeout(r,250));apply();requestAnimationFrame(()=>document.documentElement.classList.remove("hm-swap"))}else apply();
+ }catch(e){console.warn("Language could not be loaded:",e.message)}}
+// --- switcher UI ---
+const globe='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+const items=Object.entries(LANGS).map(([k,v])=>`<li><button type="button" data-setlang="${k}" lang="${k}" data-notr>${v.n}<small>${v.c}</small></button></li>`).join("");
+const bar=document.querySelector("#hd .bar"),book=bar&&bar.querySelector(".btn.solid");
+if(bar){const w=document.createElement("div");w.className="lsw hd";w.innerHTML=`<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language">${globe}<span class="cur" data-notr>EN</span><i aria-hidden="true">▾</i></button><ul role="menu">${items}</ul>`;
+ bar.insertBefore(w,book||null);const b=w.firstElementChild;
+ b.addEventListener("click",e=>{e.stopPropagation();const o=w.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+ document.addEventListener("click",()=>{w.classList.remove("open");b.setAttribute("aria-expanded","false")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){w.classList.remove("open");b.setAttribute("aria-expanded","false")}})}
+const nav=document.getElementById("nav");
+if(nav){const m=document.createElement("div");m.className="nlang";m.setAttribute("role","group");m.setAttribute("aria-label","Language");m.innerHTML=Object.entries(LANGS).map(([k,v])=>`<button type="button" data-setlang="${k}" lang="${k}" data-notr>${v.c} · ${v.n}</button>`).join("");nav.appendChild(m)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-setlang]");if(b){e.preventDefault();const l=b.dataset.setlang;const w=b.closest(".lsw");if(w)w.classList.remove("open");if(l!==lang)setLang(l,true)}});
+const sel=document.getElementById("lng");
+if(sel){sel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");sel.setAttribute("data-notr","");sel.onchange=e=>setLang(e.target.value,true);sel.removeAttribute("title")}
+let start="en";try{start=localStorage.getItem("hm_lang")||""}catch(e){}
+if(!start){const nl=(navigator.language||"en").slice(0,2).toLowerCase();start=LANGS[nl]?nl:"en"}
+mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+setLang(start,false);
+window.hmLang={set:l=>setLang(l,true),get:()=>lang,tr:s=>tr(s)};
 })();
 </script>
 </body>
