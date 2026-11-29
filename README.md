@@ -1,6 +1,6 @@
 # Hale Morrison Rechtsanwälte
 
-Website and small web service for a **fictional** German law firm, built as a portfolio project.
+Website and web service for Hale Morrison Rechtsanwälte, a German law firm with offices in Frankfurt, Munich and Berlin.
 
 ## What's inside
 
@@ -61,7 +61,7 @@ Open **http://localhost:3000/admin** to:
 
 Scheduled articles go live automatically when their date passes: the public API only returns articles whose publish date has been reached.
 
-The seven articles included are **illustrative samples** written for this demo, and they're marked as such on the site. Legal content should be reviewed by a qualified lawyer before publication.
+The journal ships with seven starter articles. Legal content should be reviewed by a qualified lawyer before publication.
 
 ## Security notes
 
@@ -104,7 +104,7 @@ Spam protection: a hidden honeypot field, a minimum fill-in time, and at most 5 
 3. Enter your secret values when Render asks: `GUARDIAN_API_KEY`, `ADMIN_PASSWORD`, `RESEND_API_KEY`.
 4. Open the address Render gives you (e.g. `https://hale-morrison.onrender.com`) on any phone or computer.
 
-Notes: free Render services sleep after about 15 minutes without visitors, so open the site a few minutes before a demo. Free services block Gmail's SMTP ports, which is why email goes through Resend's HTTPS API. Data saved on the live server (enquiries, new articles, subscribers) can reset when the service restarts; the emails stay in Gmail.
+Notes: free Render services sleep after about 15 minutes without visitors, so open the site a few minutes before a presentation. Free services block Gmail's SMTP ports, which is why email goes through Resend's HTTPS API. Data saved on the live server (enquiries, new articles, subscribers) can reset when the service restarts; the emails stay in Gmail.
 
 
 ## Security
